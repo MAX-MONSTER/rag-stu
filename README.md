@@ -118,3 +118,33 @@ mvn exec:java -Dexec.mainClass="com.demo.RAGDemo"
 学完 RAG 基础后，进入：
 - **Agent 开发**（把 RAG 作为 Tool 接入 Agent，跟你之前学的 ReAct 对接）
 - **Spring AI Alibaba**（更适合中国开发者，与 Java 生态深度集成）
+
+
+包含内容
+文件  内容  难度
+01-RAG原理详解.md   RAG 四步流程 + 金融场景痛点 + 框架选型    ⭐ 理论
+01_rag_core_concepts.py Python 手写：Chunking → Embedding → 检索 → Prompt 构建 ⭐⭐ 原理演示
+RAGDemo.java    Java + LangChain4j 完整 RAG：文档加载 → 切分 → 向量存储 → 检索 → 生成    ⭐⭐⭐ 实战
+学习建议顺序
+Copy
+① 读 docs/01-RAG原理详解.md（理论，搞清楚每步在干什么）
+       ↓
+② 跑 python-demo/01_rag_core_concepts.py（看数学原理演示）
+       ↓
+③ 编译运行 java-demo/RAGDemo.java（跑通完整流程）
+       ↓
+④ 替换 documents/ 下的文档为自己的金融文档
+       ↓
+⑤ 开始 Week 2：接入 Milvus + 真实 PDF 解析
+RAGDemo.java 核心流程（对照看）
+Copy
+┌─────────────────────────────────────────────────────┐
+│  indexDocuments()      ← 文档 → 切分 → 向量 → 存储   │
+│                                                       │
+│  retrieve()             ← Query → 向量 → Top-K 检索   │
+│                                                       │
+│  generate()             ← Prompt + Context → LLM      │
+│                                                       │
+│  rag()                  ← 完整流程串起来               │
+└─────────────────────────────────────────────────────┘
+设置好 OPENAI_API_KEY，直接 mvn compile exec:java 就能跑起来。有问题随时问 🙌
